@@ -13,12 +13,17 @@ export async function POST(request: NextRequest) {
         { status: 413 },
       );
     const raw = await request.text();
-    if (raw.length > 40000)
+    if (Buffer.byteLength(raw, "utf8") > 40000)
       return NextResponse.json(
         { error: "Message is too large." },
         { status: 413 },
       );
     const body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body))
+      return NextResponse.json(
+        { error: "Expected a JSON object." },
+        { status: 400 },
+      );
     const apiKey = body.apiKey || process.env.OPENROUTER_API_KEY;
     if (typeof apiKey !== "string" || apiKey.length < 12)
       return NextResponse.json(
@@ -30,7 +35,8 @@ export async function POST(request: NextRequest) {
       typeof body.citizen.name !== "string" ||
       typeof body.citizen.role !== "string" ||
       typeof body.prompt !== "string" ||
-      body.prompt.length > 3000 ||
+      !body.prompt.trim() ||
+      body.prompt.length > 4000 ||
       typeof body.worldName !== "string"
     )
       return NextResponse.json(

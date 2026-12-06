@@ -4047,3 +4047,584 @@ label input::placeholder {
   padding: 12px;
   font-size: 8px;
 }
+/* Final usability and visual polish. */
+.mobile-nav-backdrop {
+  display: none;
+}
+.save-warning-dot {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #cf996b;
+  display: inline-block;
+}
+.storage-warning {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 18px;
+  background: #fff3e0;
+  border: 1px solid #e8d2ab;
+  border-radius: 7px;
+  margin-bottom: 23px;
+  color: #a17d4f;
+}
+.storage-warning strong {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+}
+.storage-warning span {
+  display: block;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 4px;
+}
+.storage-warning .button {
+  flex-shrink: 0;
+}
+.world-welcome {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  z-index: 2;
+  background: linear-gradient(130deg, #294a3bea, #304e3be6);
+  border: 1px solid #c5d7a74d;
+  box-shadow: 0 8px 30px #25483722;
+  padding: 23px 30px 23px 22px;
+  border-radius: 7px;
+  pointer-events: none;
+  color: #eef0ce;
+}
+.world-welcome > button {
+  pointer-events: auto;
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  color: #b8c99d;
+  border-radius: 4px;
+}
+.world-welcome > button:hover {
+  background: #6c82574d;
+}
+.world-welcome > span {
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  color: #bacaa2;
+}
+.world-welcome h2 {
+  font-family: Manrope, var(--font);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.world-welcome p {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #bac9a5;
+  margin-top: 12px;
+}
+.sandbox-powerbar button > span {
+  font-size: 10px;
+}
+.sandbox-powerbar button {
+  min-height: 65px;
+}
+.sandbox-tool-hint strong {
+  font-size: 11px;
+}
+.sandbox-tool-hint > div > span {
+  font-size: 10px;
+}
+.sandbox-controls .sandbox-play {
+  font-size: 11px;
+  min-height: 38px;
+  min-width: 137px;
+}
+.sandbox-speed {
+  font-size: 12px;
+  min-width: 28px;
+  min-height: 32px;
+}
+.sandbox-section-label {
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+.human-list-buttons strong {
+  font-size: 11px;
+}
+.human-list-buttons small {
+  font-size: 8px;
+  line-height: 1.5;
+}
+.human-list-buttons > button {
+  min-height: 40px;
+}
+.inspector-heading h3 {
+  font-size: 17px;
+}
+.inspector-heading .section-overline {
+  font-size: 8px;
+}
+.inspector-heading h3 > span {
+  font-size: 9px;
+}
+.inspector-heading .text-button {
+  font-size: 9px;
+}
+.human-thought {
+  font-size: 14px;
+}
+.inspector-task {
+  font-size: 9px;
+}
+.inspector-task small {
+  font-size: 8px;
+}
+.sandbox-small-log > p {
+  font-size: 10px;
+}
+.sandbox-small-log > .text-button {
+  font-size: 9px;
+}
+.sandbox-map-badge {
+  font-size: 10px;
+}
+.sandbox-map-badge small {
+  font-size: 8px;
+}
+.sandbox-topbar {
+  height: 52px;
+}
+.sandbox-view-controls button {
+  min-width: 28px;
+  min-height: 28px;
+  font-size: 10px;
+}
+.sandbox-view-controls {
+  font-size: 10px;
+}
+.sandbox-world-title strong {
+  font-size: 14px;
+}
+.sandbox-view-controls .top-world-play {
+  height: 29px;
+  width: 30px;
+}
+.condition-metric > span {
+  font-size: 10px;
+}
+.condition-metric strong {
+  font-size: 14px;
+}
+.condition-metric strong small {
+  font-size: 8px;
+}
+.conditions-title strong {
+  font-size: 12px;
+}
+.conditions-title > div > span {
+  font-size: 9px;
+}
+.council-tabs button {
+  font-size: 11px;
+}
+.message p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.message-meta strong {
+  font-size: 12px;
+}
+.message-meta > span {
+  font-size: 10px;
+}
+.message-meta time {
+  font-size: 9px;
+}
+.chat-compose input {
+  font-size: 11px;
+  min-height: 28px;
+}
+.model-label {
+  font-size: 9px;
+}
+.citizen-row strong {
+  font-size: 12px;
+}
+.citizen-row strong span {
+  font-size: 9px;
+}
+.citizen-row small {
+  font-size: 10px;
+}
+.chat-compose:focus-within {
+  border-color: #acbc8f;
+  box-shadow: 0 0 0 3px #b2c09d1f;
+}
+.sandbox-game {
+  box-shadow: 0 10px 30px #2b41300c;
+}
+.recovery-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background: radial-gradient(ellipse at top, #e9eddd, transparent 70%);
+}
+.recovery-page > section {
+  width: 560px;
+  max-width: 100%;
+  background: var(--paper);
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 15px 55px #30402a0a;
+}
+.recovery-icon {
+  height: 62px;
+  width: 62px;
+  display: grid;
+  place-items: center;
+  background: #edf1e1;
+  color: #92a576;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+.recovery-page h1 {
+  font-size: 28px;
+  max-width: none;
+  margin: 15px 0;
+}
+.recovery-page p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #939e86;
+}
+.recovery-page section > div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 27px 0;
+}
+.recovery-page section > a {
+  font-size: 11px;
+  color: #a5b08f;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1200px) {
+  .sandbox-tool-hint > div > span {
+    font-size: 9px;
+  }
+  .sandbox-powerbar button > span {
+    font-size: 9px;
+  }
+  .sandbox-powerbar button {
+    min-width: 52px;
+  }
+  .sandbox-section-label {
+    font-size: 7px;
+  }
+  .human-list-buttons strong {
+    font-size: 10px;
+  }
+  .sandbox-observation {
+    grid-template-columns: 190px 1fr;
+  }
+  .condition-metrics {
+    gap: 13px;
+  }
+  .condition-metric > span {
+    font-size: 9px;
+  }
+  .citizen-row strong span {
+    font-size: 8px;
+  }
+  .citizen-row small {
+    font-size: 9px;
+  }
+}
+@media (max-width: 1000px) {
+  .world-welcome {
+    left: 16px;
+    top: 16px;
+    padding: 18px 25px 18px 18px;
+  }
+  .world-welcome h2 {
+    font-size: 20px;
+  }
+  .world-welcome > span {
+    font-size: 7px;
+  }
+  .world-welcome p {
+    font-size: 9px;
+  }
+  .sandbox-tool-hint > div > span {
+    display: none;
+  }
+  .sandbox-powerbar button > span {
+    font-size: 8px;
+  }
+  .sandbox-powerbar button {
+    min-width: 50px;
+    min-height: 59px;
+  }
+  .sandbox-observation {
+    grid-template-columns: 175px 1fr;
+  }
+  .sandbox-view-controls {
+    gap: 3px;
+  }
+  .sandbox-world-title strong {
+    font-size: 12px;
+  }
+  .condition-metric > span {
+    font-size: 8px;
+  }
+  .conditions-title {
+    min-width: 120px;
+  }
+  .conditions-title strong {
+    font-size: 10px;
+  }
+  .conditions-title > div > span {
+    font-size: 8px;
+  }
+  .conditions-title > span {
+    display: none;
+  }
+  .condition-metric strong {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .mobile-nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    left: 229px;
+    background: #172b2199;
+    backdrop-filter: blur(2px);
+  }
+  .sandbox-topbar {
+    height: 48px;
+  }
+  .sandbox-view-controls button {
+    min-width: 25px;
+    min-height: 30px;
+  }
+  .sandbox-world-title strong {
+    font-size: 11px;
+    max-width: 90px;
+  }
+  .sandbox-view-controls {
+    font-size: 9px;
+  }
+  .world-welcome {
+    left: 12px;
+    top: 12px;
+    padding: 15px 27px 16px 15px;
+  }
+  .world-welcome > span {
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+  .world-welcome h2 {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 7px;
+  }
+  .world-welcome p {
+    display: none;
+  }
+  .sandbox-game.expanded .world-welcome {
+    display: none;
+  }
+  .sandbox-powerbar button > span {
+    font-size: 9px;
+  }
+  .sandbox-powerbar button {
+    min-width: 61px;
+    min-height: 60px;
+  }
+  .sandbox-powerbar button > svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sandbox-controls {
+    display: grid;
+    grid-template-columns: 1fr 32px auto;
+    gap: 10px;
+  }
+  .sandbox-tool-hint {
+    grid-column: 1/-1;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .sandbox-tool-hint > div > span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.65;
+    margin-top: 4px;
+    color: #b4c59e;
+  }
+  .sandbox-tool-hint strong {
+    font-size: 11px;
+  }
+  .tool-indicator {
+    width: 30px;
+    height: 30px;
+  }
+  .brush-controls {
+    justify-content: flex-start;
+  }
+  .brush-controls > button {
+    width: 32px;
+    height: 32px;
+  }
+  .brush-controls > span {
+    display: block;
+    font-size: 7px;
+  }
+  .sandbox-controls .sandbox-play {
+    min-width: 135px;
+    min-height: 36px;
+    font-size: 10px;
+  }
+  .sandbox-speed {
+    font-size: 11px;
+  }
+  .sandbox-map-badge {
+    font-size: 8px;
+    margin-top: -53px;
+    padding: 8px 10px;
+  }
+  .sandbox-map-badge small {
+    font-size: 7px;
+  }
+  .sandbox-human-list .sandbox-section-label {
+    font-size: 8px;
+  }
+  .human-list-buttons strong {
+    font-size: 10px;
+  }
+  .human-list-buttons > button {
+    min-height: 40px;
+    min-width: 100px;
+  }
+  .human-list-buttons > button > span {
+    width: 24px;
+    height: 27px;
+    font-size: 12px;
+  }
+  .human-inspector {
+    padding: 20px 16px;
+  }
+  .human-thought {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .inspector-heading h3 {
+    font-size: 16px;
+  }
+  .inspector-heading .text-button {
+    font-size: 9px;
+  }
+  .inspector-heading .section-overline {
+    font-size: 7px;
+  }
+  .inspector-heading h3 > span {
+    font-size: 8px;
+  }
+  .inspector-task {
+    font-size: 9px;
+  }
+  .inspector-task small {
+    font-size: 8px;
+  }
+  .condition-metric > span {
+    font-size: 9px;
+  }
+  .condition-metric strong {
+    font-size: 13px;
+  }
+  .conditions-title strong {
+    font-size: 12px;
+  }
+  .conditions-title > div > span {
+    font-size: 8px;
+  }
+  .conditions-title > span {
+    display: flex;
+  }
+  .conditions-title > div {
+    gap: 9px;
+  }
+  .condition-metrics {
+    gap: 11px;
+  }
+  .message p {
+    font-size: 12px;
+  }
+  .message-meta strong {
+    font-size: 11px;
+  }
+  .message-meta > span {
+    font-size: 9px;
+  }
+  .message-meta time {
+    font-size: 8px;
+  }
+  .chat-compose input {
+    font-size: 11px;
+  }
+  .council-tabs button {
+    font-size: 10px;
+    min-height: 44px;
+  }
+  .chat-compose {
+    gap: 7px;
+  }
+  .compose-foot {
+    font-size: 7px;
+  }
+  .tiny-label {
+    font-size: 8px;
+  }
+  .storage-warning {
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .storage-warning strong {
+    font-size: 11px;
+  }
+  .sandbox-game.expanded .sandbox-canvas {
+    height: calc(100dvh - 250px);
+  }
+  .recovery-page {
+    padding: 18px;
+  }
+  .recovery-page > section {
+    padding: 28px;
+  }
+  .recovery-page h1 {
+    font-size: 25px;
+  }
+  .sandbox-game.expanded .sandbox-viewport {
+    min-height: 80px;
+  }
+  .sandbox-game.expanded .sandbox-canvas {
+    min-height: 80px;
+  }
+}

@@ -355,6 +355,7 @@ export default function SandboxWorld({
     painting = useRef(false),
     lastPaint = useRef("");
   const [expanded, setExpanded] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(true);
   const [tool, setTool] = useState<Tool>("inspect"),
     [brush, setBrush] = useState(0),
     [zoom, setZoom] = useState(1),
@@ -442,6 +443,7 @@ export default function SandboxWorld({
           <span />
           <button
             aria-label="Zoom out"
+            disabled={zoom <= 1}
             onClick={() => setZoom((z) => Math.max(1, z - 0.5))}
           >
             <Minus size={14} />
@@ -449,6 +451,7 @@ export default function SandboxWorld({
           <span>{Math.round(zoom * 100)}%</span>
           <button
             aria-label="Zoom in"
+            disabled={zoom >= 3}
             onClick={() => setZoom((z) => Math.min(3, z + 0.5))}
           >
             <Plus size={14} />
@@ -456,6 +459,27 @@ export default function SandboxWorld({
         </div>
       </div>
       <div className="sandbox-viewport">
+        {showWelcome && state.tick === 0 && state.edits === 0 && (
+          <div className="world-welcome">
+            <button
+              aria-label="Dismiss world introduction"
+              onClick={() => setShowWelcome(false)}
+            >
+              <X size={14} />
+            </button>
+            <span>YOUR OWN LITTLE UNIVERSE</span>
+            <h2>
+              You shape the world.
+              <br />
+              They write the story.
+            </h2>
+            <p>
+              Choose a power below. Paint something new.
+              <br />
+              Press play and see what happens.
+            </p>
+          </div>
+        )}
         <div
           className="sandbox-canvas-wrap"
           style={{ width: `${zoom * 100}%` }}
@@ -606,12 +630,18 @@ export default function SandboxWorld({
               className={brush === size ? "active" : ""}
               onClick={() => setBrush(size)}
               aria-label={`Brush size ${size * 2 + 1}`}
+              aria-pressed={brush === size}
             >
               <i style={{ width: 5 + size * 3, height: 5 + size * 3 }} />
             </button>
           ))}
         </div>
-        <button className="sandbox-speed" onClick={onSpeed}>
+        <button
+          className="sandbox-speed"
+          title="Change simulation speed"
+          aria-label={`Simulation speed ${speed} times. Click to change.`}
+          onClick={onSpeed}
+        >
           {speed}×
         </button>
         <button

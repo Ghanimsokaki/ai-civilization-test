@@ -71,3 +71,108 @@ test("API validates missing key and malformed JSON", async ({ request }) => {
   });
   expect(bad.status()).toBe(400);
 });
+
+test("malformed request shapes return client errors without calling the provider", async ({
+  request,
+}) => {
+  for (const data of [null, [], false, 42]) {
+    const response = await request.post("/api/chat", {
+      data: Buffer.from(JSON.stringify(data)),
+      headers: { "content-type": "application/json" },
+    });
+    expect(response.status()).toBe(400);
+  }
+  const empty = await request.post("/api/chat", {
+    data: {
+      apiKey: "test-key-not-a-secret",
+      citizen: { name: "Atlas", role: "Architect" },
+      prompt: "   ",
+      worldName: "New Eden",
+    },
+  });
+  expect(empty.status()).toBe(400);
+  const tooLarge = await request.post("/api/chat", {
+    data: { prompt: "a".repeat(41000) },
+  });
+  expect(tooLarge.status()).toBe(413);
+});
+
+test("blocked browser storage is visible and a world can still be exported", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("Storage is blocked", "QuotaExceededError");
+    };
+  });
+  await page.goto("/");
+  const warning = page
+    .getByRole("alert")
+    .filter({ hasText: "Your browser could not save this world." });
+  await expect(warning).toBeVisible();
+  await expect(page.locator(".saved")).toContainText("Not saved");
+  const download = page.waitForEvent("download");
+  await warning
+    .getByRole("button", { name: "Export world", exact: true })
+    .click();
+  expect((await download).suggestedFilename()).toBe("synthesis-world.json");
+});
+
+test("mobile navigation closes with its backdrop and Escape", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", {
+    name: "Toggle navigation",
+    exact: true,
+  });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page
+    .getByRole("button", { name: "Close navigation", exact: true })
+    .click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+});
+
+for (const width of [375, 810, 1440]) {
+  test(`all workspace views fit ${width}px without runtime or console errors`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+    await page.setViewportSize({ width, height: 960 });
+    await page.goto("/");
+    for (const tab of [
+      "World events",
+      "The council",
+      "Citizens",
+      "Chronicle",
+      "World settings",
+      "Overview",
+    ]) {
+      if (width <= 700)
+        await page
+          .getByRole("button", { name: "Toggle navigation", exact: true })
+          .click();
+      await page
+        .getByRole("complementary")
+        .getByRole("button", { name: new RegExp("^" + tab) })
+        .click();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        `Overflow on ${tab}`,
+      ).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
+}

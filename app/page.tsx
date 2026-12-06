@@ -187,6 +187,7 @@ export default function Home() {
   const [newRole, setNewRole] = useState("The inventor");
   const [mobileNav, setMobileNav] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [storageFailed, setStorageFailed] = useState(false);
   const [sandbox, setSandbox] = useState<Sandbox>(() =>
     syncUnits(createSandbox(), initialCitizens),
   );
@@ -290,7 +291,10 @@ export default function Home() {
             sandbox,
           }),
         );
-      } catch {}
+        setStorageFailed(false);
+      } catch {
+        setStorageFailed(true);
+      }
   }, [loaded, citizens, messages, events, day, worldName, scenario, sandbox]);
   useEffect(() => {
     if (!running) return;
@@ -316,6 +320,19 @@ export default function Home() {
     if (tab !== "The council") return;
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, busy, tab]);
+  useEffect(() => {
+    if (!mobileNav) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileNav(false);
+    };
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", escape);
+    };
+  }, [mobileNav]);
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(""), 5500);
@@ -1002,7 +1019,17 @@ export default function Home() {
   );
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
+      {mobileNav && (
+        <button
+          className="mobile-nav-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setMobileNav(false)}
+        />
+      )}
+      <aside
+        id="workspace-navigation"
+        className={`sidebar ${mobileNav ? "mobile-open" : ""}`}
+      >
         <a className="brand" href="/" aria-label="Synthesis home">
           <span className="brand-mark">
             <Sparkles size={23} />
@@ -1024,6 +1051,7 @@ export default function Home() {
           {nav.map(({ name, icon: Icon }) => (
             <button
               className={`nav-item ${tab === name ? "active" : ""}`}
+              aria-current={tab === name ? "page" : undefined}
               key={name}
               onClick={() => {
                 setTab(name);
@@ -1098,6 +1126,8 @@ export default function Home() {
               className="mobile-toggle icon-button"
               onClick={() => setMobileNav(!mobileNav)}
               aria-label="Toggle navigation"
+              aria-controls="workspace-navigation"
+              aria-expanded={mobileNav}
             >
               <Menu size={20} />
             </button>
@@ -1109,7 +1139,12 @@ export default function Home() {
           </div>
           <div className="topbar-right">
             <span className="saved">
-              <span className="green-dot" /> Saved on this device
+              <span
+                className={storageFailed ? "save-warning-dot" : "green-dot"}
+              />{" "}
+              {storageFailed
+                ? "Not saved — export a backup"
+                : "Saved on this device"}
             </span>
             <button
               className="icon-button sound-button"
@@ -1137,6 +1172,20 @@ export default function Home() {
           </div>
         </header>
         <div className="page-content">
+          {storageFailed && (
+            <div className="storage-warning" role="alert">
+              <div>
+                <strong>Your browser could not save this world.</strong>
+                <span>
+                  Storage may be full or blocked. Keep this page open and export
+                  a backup.
+                </span>
+              </div>
+              <button className="button secondary" onClick={exportWorld}>
+                <Download size={14} /> Export world
+              </button>
+            </div>
+          )}
           <div className="page-heading">
             <div>
               <div className="eyebrow">

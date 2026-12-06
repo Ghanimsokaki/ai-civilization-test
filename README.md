@@ -88,3 +88,9 @@ npm test
 Tests cover terrain edits, resource harvesting, fire avoidance/rain, AI action validation, visible construction, spawning, persistence, event effects, sequential reactions, failed-request resumption without duplicate costs, demo chat, input focus, mobile layout/navigation, settings, and API validation. They run without a real key, using explicit mocked responses for the live-AI flow.
 
 Playwright starts/reuses a server on port 3000. Set `CHROMIUM_PATH` to use an existing Chromium installation. Run with `OPENROUTER_API_KEY` unset for API tests. Actual provider generation requires a valid key and outbound access to `openrouter.ai`; it cannot be verified in a workspace that blocks that host.
+
+## Quality and recovery
+
+GitHub Actions builds the production app, checks TypeScript, and runs the Playwright suite against the production server on pull requests and pushes to `main`. Browser coverage includes 375px, 810px, and 1440px layouts and checks for runtime/console errors while navigating every workspace view. Test artifacts are retained on failures.
+
+The interface reports browser-storage failures instead of claiming a save succeeded; export a JSON backup if storage is blocked or full. An application error boundary offers recovery without erasing saved data. Mobile navigation supports outside-tap and Escape dismissal, and the game has larger controls, clearer tool instructions, and a dismissible introduction.
